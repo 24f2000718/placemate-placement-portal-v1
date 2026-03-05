@@ -41,12 +41,12 @@ def login():
         # Admin login
         if user.role == 'admin':
             flash('Admin login successful.', 'success')
-            return redirect(url_for('auth.admin_dashboard'))
+            return redirect(url_for('admin.dashboard'))
         
         # Student login
         elif user.role == 'student':
             flash('Student login successful.', 'success')
-            return redirect(url_for('auth.student_dashboard'))
+            return redirect(url_for('students.dashboard'))
         
         # Company login
         elif user.role == 'company':
@@ -55,7 +55,7 @@ def login():
 
             if company and company.approval_status: # Check if company is approved by admin
                 flash("Company logged in successfully", "success")
-                return redirect(url_for("auth.company_dashboard"))
+                return redirect(url_for("company.dashboard"))
 
             flash("Your registration is pending admin approval", "warning")
             return redirect(url_for("auth.home"))
@@ -148,77 +148,8 @@ def company_register():
 
     return render_template('register_company.html')
 
-
-# admin dashboard
-@auth.route('/admin')
-def admin_dashboard():
-    if 'user_id' not in session:
-        flash('Please login to access this page', category='danger')
-        return redirect(url_for('auth.login'))
-    
-    user = User.query.get(session['user_id'])
-
-    if user.role != 'admin':
-        flash('Unauthorized access', category='danger')
-        return redirect(url_for('auth.login'))
-    
-    pending_companies = Company.query.filter_by(approval_status=False).all()
-    
-    return render_template('admin_dashboard.html', session=session, pending_companies=pending_companies)
-
-@auth.route('/admin/company/<int:c_id>/<action>', methods=['POST'])
-def company_action(c_id, action):
-
-    company = Company.query.get_or_404(c_id)
-
-    if action == "accept":
-        company.approval_status = True
-        flash(f"Company '{company.company_name}' approved", "success")
-        db.session.commit()  # commit here to save approval status
+# -------------------------- Registration End --------------------------
 
 
-    elif action == "reject":
-        user = User.query.get(company.uid)  # get user first
-        db.session.delete(company)          # delete company
-        db.session.delete(user)             # delete user
-        flash(f"Company '{company.company_name}' rejected and removed", "success")
-    db.session.commit()
 
-    flash("Company status updated", "success")
-
-    return redirect(url_for('auth.admin_dashboard'))
-
-# student dashboard
-@auth.route('/student')
-def student_dashboard():
-    if 'user_id' not in session:
-        flash('Please login to access this page', category='danger')
-        return redirect(url_for('auth.login'))
-    
-    user = User.query.get(session['user_id'])
-
-    if user.role != 'student':
-        flash('Unauthorized access', category='danger')
-        return redirect(url_for('auth.login'))
-    
-    student = Students.query.filter_by(uid=user.id).first()
-
-    return render_template('student_dashboard.html', session=session, student=student)
-
-# company dashboard
-@auth.route('/company')
-def company_dashboard():
-    if 'user_id' not in session:
-
-        flash('Please login to access this page', category='danger')
-        return redirect(url_for('auth.login'))
-    
-    user = User.query.get(session['user_id'])
-
-    if user.role != 'company':
-        flash('Unauthorized access', category='danger')
-        return redirect(url_for('auth.login'))
-    company = Company.query.filter_by(uid=user.id).first()
-
-    return render_template('company_dashboard.html', session=session, company=company)
 

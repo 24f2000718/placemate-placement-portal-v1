@@ -15,7 +15,10 @@ db.init_app(app)
 from models import *
 
 from routes import *  # import blueprint
-app.register_blueprint(auth)         # register blueprint
+app.register_blueprint(auth)         # register blueprint auth
+app.register_blueprint(admin)        # register blueprint admin
+app.register_blueprint(company)      # register blueprint company
+app.register_blueprint(students)     # register blueprint students
 
 # Create Tables + Insert Admin
 with app.app_context():

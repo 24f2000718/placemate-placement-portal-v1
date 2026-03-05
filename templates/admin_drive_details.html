@@ -1,0 +1,62 @@
+{% extends "admin_base.html" %}
+    
+    {% block title %} Admin | Drive Details | PlaceMate {% endblock %}
+    
+    {% block main %}
+    
+        <h1 class="text-center mt-2" >
+            Drive Details
+        </h1>
+    
+        <table border="1">
+
+            <tr>
+                <th>Drive</th>
+                <th>Role</th>
+                <th>Eligibility</th>
+                <th>Company</th>
+                <th>Salary</th>
+                <th>Location</th>
+                <th>Deadline</th>
+            </tr>
+            
+            <tr>
+            
+                <td>{{ drive.drive_name }}</td>
+                <td>{{ drive.job_role }}</td>
+                <td>{{ drive.eligibility_criteria }}</td>
+                <td>{{ drive.company.company_name }}</td>
+                <td>{{ drive.salary }}</td>
+                <td>{{ drive.location }}</td>
+                <td>{{ drive.application_deadline }}</td>
+            
+            </tr>
+            
+            </table>
+            
+            <br>
+            
+            <p><b>Job Description</b></p>
+            
+            <p>{{ drive.job_description }}</p>
+            
+            <br>
+            
+            <p>Status : {{ drive.status }}</p>
+            
+            <br>
+            
+            {% if drive.status == "pending" %}
+            
+            <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='reject') }}" style="display:inline;">
+            <button onclick="return confirm('Reject this drive?')">Reject</button>
+            </form>
+            
+            <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='accept') }}" style="display:inline;">
+            <button onclick="return confirm('Accept this drive?')">Accept</button>
+            </form>
+            
+            {% endif %}
+            
+    
+    {% endblock %}

@@ -1,0 +1,43 @@
+{% extends "student_base.html" %}
+
+{% block title %} Student | Drive Details | PlaceMate{% endblock %}
+
+{% block main %}
+    <h2>{{ drive.drive_name }}</h2>
+
+    <p><strong>Company:</strong> {{ drive.company.company_name }}</p>
+
+    <p><strong>Job Role:</strong> {{ drive.job_role }}</p>
+
+    <p><strong>Eligibility:</strong> {{ drive.eligibility_criteria }}</p>
+
+    <p><strong>Skills Required:</strong> {{ drive.skills_required }}</p>
+
+    <p><strong>Salary:</strong> {{ drive.salary }}</p>
+
+    <p><strong>Location:</strong> {{ drive.location }}</p>
+
+    <p><strong>Application Deadline:</strong> {{ drive.application_deadline }}</p>
+
+    <p><strong>Description:</strong></p>
+    <p>{{ drive.job_description }}</p>
+
+    <hr>
+
+    <!-- Apply Section -->
+
+    {% if applied %}
+        <button disabled>Already Applied</button>
+    {% else %}
+        <form method="POST" action="{{ url_for('students.apply_drive', drive_id = drive.d_id)}}">
+            <button type="submit">Apply</button>
+        </form>
+    {% endif %}
+
+    <br><br>
+
+    <a href="{{ url_for('students.dashboard') }}">
+        <button>Back to Dashboard</button>
+    </a>
+
+{% endblock %}

@@ -1,12 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=`, initial-scale=1.0">
-    <title>Student</title>
-</head>
-<body>
-    <a href="{{ url_for('auth.logout') }}">Logout</a>
-    <h1>Hello {{student.full_name}}</h1>
-</body>
-</html>
+{% extends "student_base.html" %}
+
+{% block title %} Student | Dashboard | PlaceMate{% endblock %}
+
+{% block main %}
+    <h2>Active Placement Drives</h2>
+
+    <hr>
+
+
+    {% if drives %}
+
+        {% for drive in drives %}
+
+        <div style="border:1px solid #ccc; padding:15px; margin:15px 0;">
+
+            <h3>{{ drive.drive_name }}</h3>
+
+            <p><strong>Company:</strong> {{ drive.company.company_name }}</p>
+
+            <p><strong>Role:</strong> {{ drive.job_role }}</p>
+
+            <p><strong>Eligibility:</strong> {{ drive.eligibility_criteria }}</p>
+
+            <p><strong>Location:</strong> {{ drive.location }}</p>
+
+            <p><strong>Application Deadline:</strong> {{ drive.application_deadline }}</p>
+
+            <a href="{{ url_for('students.drive_details', drive_id=drive.d_id) }}">
+                <button>View Details</button>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <p>No active drives available right now.</p>
+
+    {% endif %}
+
+{% endblock %}

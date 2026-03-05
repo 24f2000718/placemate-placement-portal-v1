@@ -1,0 +1,58 @@
+{% extends "company_base.html" %}
+
+{% block title %} Company | Add Drive | PlaceMate{% endblock %}
+
+{% block main %}
+
+<div class="container mt-5">
+    <h2>Add Job Posting</h2>
+    <form method="POST" action="{{ url_for('company.add') }}">
+        <div class="mb-3">
+            <label for = "drive_name" class="form-label" >Drive Name</label>
+            <input type="text" class="form-control" id="drive_name" name="drive_name" required>
+        </div>
+
+        <div>
+            <label for="drive_name" class="form-label">Drive Name</label>
+            <input type="text" class="form-control" id="drive_name" name="drive_name" required>
+        </div>
+
+        <div>
+            <label for="job_role" class="form-label">Job Role</label>
+            <input type="text" class="form-control" id="job_role" name="job_role" required>
+        </div>
+
+        <div>
+            <label for="eligibility_criteria" class="form-label">Eligibility Criteria</label>
+            <input type="text" class="form-control" id="eligibility_criteria" name="eligibility_criteria" required>
+        </div>
+
+        <div>
+            <label for="location" class="form-label">Location</label>
+            <input type="text" class="form-control" id="location" name="location" required>
+        </div>
+
+        <div>
+            <label for="sqkills_required" class="form-label">Skills Required</label>
+            <input type="text" class="form-control" id="skills_required" name="skills_required" required>
+        </div>
+
+        <div>
+            <label for="salary" class="form-label">Salary</label>
+            <input type="text" class="form-control" id="salary" name="salary" required>
+        </div>
+
+        <div>
+            <label for="application_deadline" class="form-label">Application Deadline</label>
+            <input type="date" class="form-control" id="application_deadline" name="application_deadline" required>
+        </div>
+
+        <div>
+            <label for="job_description" class="form-label">Job Description</label>
+            <textarea class="form-control" id="job_description" name="job_description" rows="4"></textarea required>
+        </div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+{% endblock %}

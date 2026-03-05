@@ -1,41 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin</title>
-</head>
-<body>
-    <!-- Flash message -->
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-            <div class="container mt-3">
-                {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
-                        {{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-            </div>
-        {% endif %}
-    {% endwith %}
+{% extends "admin_base.html" %}
 
-    
-    <a href="{{ url_for('auth.logout') }}">Logout</a>
-    <h1>hello Admin!</h1>
+{% block title %} Admin | Dashboard | PlaceMate {% endblock %}
 
-    <h3>Pending Approval Companies</h3>
+{% block main %}
+
+    <h1 class="text-center mt-2" >
+        Hello Admin
+    </h1>
+
+    <div>
+        <p>Total Companies: {{ total_companies }}</p>
+        <p>Total Students: {{ total_students }}</p>
+        <p>Total Drives: {{ total_drives }}</p>
+        <p>Total Applications: {{ total_applications }}</p>
+    </div>
+
+    <h3 class="mt-4">Pending Approval Companies</h3>
 
     <table border="1">
         <tr>
-            <th>ID</th>
+            <th>C_id</th>
             <th>Name</th>
             <th>HR Contact</th>
             <th>Website</th>
             <th>Action</th>
         </tr>
 
-    {% for c in pending_companies %}
+        
+        {% for c in pending_companies %}
 
         <tr>
             <td>{{ c.c_id }}</td>
@@ -44,19 +36,58 @@
             <td>{{ c.website }}</td>
 
             <td>
-                <form method="POST" action="{{ url_for('auth.company_action', c_id=c.c_id, action='accept') }}" style="display:inline;">
-                    <button>Accept</button>
+
+                <form method="POST" action="{{ url_for('admin.company_action', c_id=c.c_id, action='accept') }}" style="display:inline;">
+                    <button onclick="return confirm('Approve company?')">Accept</button>
                 </form>
 
-                <form method="POST" action="{{ url_for('auth.company_action', c_id=c.c_id, action='reject') }}" style="display:inline;">
-                    <button>Reject</button>
+                <form method="POST" action="{{ url_for('admin.company_action', c_id=c.c_id, action='reject') }}" style="display:inline;">
+                    <button onclick="return confirm('Reject company?')">Reject</button>
                 </form>
 
             </td>
 
         </tr>
 
-    {% endfor %}
+        {% endfor %}
     </table>
-</body>
-</html>
+
+    <br><br>
+    <hr>
+
+    <h3 class="mt-4">Pending Drives</h3>
+
+    <table border="1">
+        <tr>
+            <th>D_id</th>
+            <th>Drive Name</th>
+            <th>Company</th>
+            <th>Job Role</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for d in pending_drives %}
+
+        <tr>
+            <td>{{ d.d_id }}</td>
+            <td>{{ d.drive_name }}</td>
+            <td>{{ d.company_name }}</td>
+            <td>{{ d.job_role }}</td>
+            <td>{{ d.application_deadline }}</td>
+            <td>{{ d.status}}</td>
+
+            <td>
+                <a href="{{ url_for('admin.drive_details', d_id = d.d_id) }}">details</a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+    
+    </table>
+
+
+
+{%endblock %}

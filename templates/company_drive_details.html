@@ -1,0 +1,96 @@
+{% extends "company_base.html" %}
+
+{% block title %} Company | Drive Details | PlaceMate{% endblock %}
+
+{% block main %}
+
+<h3 class="mt-4" >{{ drive.company.company_name }}</h3>
+
+    <table border="1">
+
+        <tr>
+            <th>D.no</th>
+            <th>D.name</th>
+            <th>Role</th>
+            <th>Salary</th>
+            <th>Location</th>
+            <th>Deadline</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>{{ drive.d_id }}</td>
+            <td>{{ drive.drive_name }}</td>
+            <td>{{ drive.job_role }}</td>
+            <td>{{ drive.salary }}</td>
+            <td>{{ drive.location }}</td>
+            <td>{{ drive.application_deadline }}</td>
+            <td>{{ drive.status }}</td>
+        </tr>
+
+    </table>
+
+    <h4>Job Description</h4>
+
+    <p>{{ drive.job_description }}</p>
+
+
+    {% if drive.status not in ["closed","rejected"] %} 
+    <!-- try backend validation also  -->
+
+    <form method="POST" action="{{ url_for('company.close', d_id=drive.d_id) }}">
+        <button class="close"
+        onclick="return confirm('Are you sure you want to close this drive?')">
+            Close
+        </button>
+    </form >
+
+    <form method="GET" action="#">  
+        <!-- will update after edit page is ready -->
+        <button class="edit">
+            Edit
+        </button>
+    </form>
+    
+
+    {% endif %}
+
+
+
+
+
+
+    <hr>
+
+    <h3 class="mt-4">Applications</h3>
+
+    <table border="1">
+
+        <tr>
+            <th>S.no</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ app.student.full_name }}</td>
+            <td>{{ app.student.dept }}</td>
+            <td>{{ app.application_status }}</td>
+            <td>
+                <!-- application details page link will come here -->
+                Details
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- back  -->
+    <a href="{{ url_for('company.dashboard') }}">
+        <button class="back">Back to Dashboard</button>
+    </a>
+
+{% endblock %}
