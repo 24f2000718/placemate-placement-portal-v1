@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+</head>
+<body>
+    <!-- Flash message -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="container mt-3">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+    <h1>hello Admin!</h1>
+
+    <h3>Pending Approval Companies</h3>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>HR Contact</th>
+            <th>Website</th>
+            <th>Action</th>
+        </tr>
+
+    {% for c in pending_companies %}
+
+        <tr>
+            <td>{{ c.c_id }}</td>
+            <td>{{ c.company_name }}</td>
+            <td>{{ c.hr_contact }}</td>
+            <td>{{ c.website }}</td>
+
+            <td>
+                <form method="POST" action="{{ url_for('auth.company_action', c_id=c.c_id, action='accept') }}" style="display:inline;">
+                    <button>Accept</button>
+                </form>
+
+                <form method="POST" action="{{ url_for('auth.company_action', c_id=c.c_id, action='reject') }}" style="display:inline;">
+                    <button>Reject</button>
+                </form>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+    </table>
+</body>
+</html>

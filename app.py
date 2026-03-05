@@ -14,16 +14,19 @@ db.init_app(app)
 # Import Models 
 from models import *
 
+from routes import *  # import blueprint
+app.register_blueprint(auth)         # register blueprint
+
 # Create Tables + Insert Admin
 with app.app_context():
     db.create_all()
 
-    # if not User.query.filter_by(username="admin").first():
-    #     admin = User(username="admin", email="admin@gmail.com", role="admin")
-    #     admin.set_password("admin123")
-    #     db.session.add(admin)
-    #     db.session.commit()
-    #     print("Admin Created")
+    if not User.query.filter_by(username="admin").first():
+        admin = User(username="admin", email="admin@gmail.com", role="admin")
+        admin.set_password("admin123")
+        db.session.add(admin)
+        db.session.commit()
+        print("Admin Created")
 
 if __name__ == "__main__":
     app.run(debug=True)
