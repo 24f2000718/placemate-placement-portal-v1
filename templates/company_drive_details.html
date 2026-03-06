@@ -45,8 +45,7 @@
         </button>
     </form >
 
-    <form method="GET" action="#">  
-        <!-- will update after edit page is ready -->
+    <form method="GET" action="{{ url_for('company.edit_drive', d_id=drive.d_id) }}">  
         <button class="edit">
             Edit
         </button>
@@ -62,7 +61,7 @@
 
     <hr>
 
-    <h3 class="mt-4">Applications</h3>
+    <h3 class="mt-4">Applications: {{ applications|length }}</h3>
 
     <table border="1">
 
@@ -81,8 +80,11 @@
             <td>{{ app.student.dept }}</td>
             <td>{{ app.application_status }}</td>
             <td>
-                <!-- application details page link will come here -->
-                Details
+                <a href="{{ url_for('company.application_details', drive_id = drive.d_id, a_id=app.a_id) }}">
+                    <button class="details">
+                        View Details
+                    </button>
+                </a>
             </td>
         </tr>
         {% endfor %}

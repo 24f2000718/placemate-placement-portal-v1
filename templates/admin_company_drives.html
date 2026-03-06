@@ -1,0 +1,98 @@
+{% extends "admin_base.html" %}
+
+{% block title %} Admin | Company Drives| PlaceMate {% endblock %}
+
+{% block main %}
+
+<div>
+
+    <h3>Company Name {{ company.company_name }}</h3>
+    
+    <p><b>Website:</b> {{ company.website }}</p>
+    
+    <p><b>HR Contact :</b> {{ company.hr_contact }}</p>
+    
+</div>
+    
+    
+<div>
+    
+    <h3>Job Postings: {{ drives|length }}</h3>
+    
+    <table>
+    
+    <tr>
+    <th>D_id</th>
+    <th>Drive Name</th>
+    <th>Role</th>
+    <th>Deadline</th>
+    <th>Location</th>
+    <th>Status</th>
+    <th>Action</th>
+    </tr>
+    
+    {% for d in drives %}
+    
+    <tr>
+    
+    <td>{{ d.d_id }}</td>
+    
+    <td>{{ d.drive_name }}</td>
+    
+    <td>{{ d.job_role }}</td>
+    
+    <td>{{ d.application_deadline }}</td>
+    
+    <td>{{ d.location }}</td>
+    
+    <td>{{ d.status }}</td>
+    
+    <td>
+    
+    <a href="{{ url_for('admin.drive_details', d_id=d.d_id) }}">
+        <button>
+            Detail
+        </button>
+    </a>
+    
+    </td>
+    
+    </tr>
+    
+    {% endfor %}
+    
+    </table>
+    
+</div>
+    
+    
+<div>
+    <!-- Check if company is blocked or not -->
+    {% if company.user.is_active %}
+    <a href="{{ url_for('admin.block_company', c_id=company.c_id) }}">
+        <button onclick="return confirm('Are you sure you want to block this company?')">
+        Block
+        </button>
+    </a>
+    {% else %}
+    <a href="{{ url_for('admin.unblock_company', c_id=company.c_id) }}">
+        <button onclick="return confirm('Are you sure you want to unblock this company?')">
+        Unblock
+        </button>
+    </a>
+    {% endif %}
+    
+</div>
+
+<div>
+    <a href="{{ url_for('admin.companies') }}">
+        <button class="back">
+            Back
+        </button>
+    </a>
+    
+</div>
+    
+
+
+{%endblock %}

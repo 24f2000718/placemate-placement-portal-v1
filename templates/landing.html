@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='assets/PM.png') }}">
     <title>PlaceMate</title>
     
     <!-- Bootstrap CSS -->
@@ -32,7 +33,7 @@
     <header>
         <nav class="navbar navbar-expand-lg bg-body-tertiary">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">PlaceMate</a>
+                <a class="navbar-brand" href="{{ url_for('auth.home') }}">PlaceMate</a>
 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
@@ -48,39 +49,45 @@
 
     <main class="container mt-5">
 
-        <h1 class="text-center mb-5">
-            Campus to Career
-        </h1>
-    
-        <div class="row justify-content-center g-4">
-    
-            <!-- Company Card -->
-            <div class="col-md-4">
-                <div class="card text-center p-4">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">Find Talent That Fit</h5>
-    
-                        <a href="{{ url_for('auth.company_register') }}" class="btn btn-primary">
-                            Register Your Company
-                        </a>
+        <main>
+            <!-- main content here -->
+            {% block main %}
+            <h1 class="text-center mb-5">
+                Campus to Career
+            </h1>
+        
+            <div class="row justify-content-center g-4">
+        
+                <!-- Company Card -->
+                <div class="col-md-4">
+                    <div class="card text-center p-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Find Talent That Fit</h5>
+        
+                            <a href="{{ url_for('auth.company_register') }}" class="btn btn-primary">
+                                Register Your Company
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-    
-            <!-- Student Card -->
-            <div class="col-md-4">
-                <div class="card text-center p-4">
-                    <div class="card-body">
-                        <h5 class="card-title mb-3">Your Career Starts Here</h5>
-    
-                        <a href="{{ url_for('auth.student_register') }}" class="btn btn-primary">
-                            Register As Student
-                        </a>
+        
+                <!-- Student Card -->
+                <div class="col-md-4">
+                    <div class="card text-center p-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">Your Career Starts Here</h5>
+        
+                            <a href="{{ url_for('auth.student_register') }}" class="btn btn-primary">
+                                Register As Student
+                            </a>
+                        </div>
                     </div>
                 </div>
+        
             </div>
+            {% endblock %}
+        </main>
     
-        </div>
     
     </main>
 

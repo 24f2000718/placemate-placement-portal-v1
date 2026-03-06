@@ -1,0 +1,41 @@
+{% extends "student_base.html" %}
+
+{% block title %} Student | Profile | PlaceMate{% endblock %}
+
+{% block main %}
+
+    <h2>Student Profile</h2>
+
+    <form method="POST">
+
+        <label>Name</label><br>
+        <input type="text" name="full_name" value="{{ student.full_name }}"><br><br>
+    
+        <label>Department</label><br>
+        <input type="text" name="dept" value="{{ student.dept }}"><br><br>
+    
+        <label>Year</label><br>
+        <input type="text" name="academic_year" value="{{ student.academic_year }}"><br><br>
+    
+        <label>CGPA</label><br>
+        <input type="text" name="cgpa" value="{{ student.cgpa }}"><br><br>
+    
+        <label>Skills</label><br>
+        <input type="text" name="skills" value="{{ student.skills }}"><br><br>
+    
+        <label>Contact Number</label><br>
+        <input type="text" name="contact_number" value="{{ student.contact_number }}"><br><br>
+    
+        <label>Resume URL</label><br>
+        <input type="text" name="resume" value="{{ student.resume }}"><br><br>
+    
+        <button type="submit">Update</button>
+    </form>
+    
+    <br>
+    <a href="{{ url_for('students.dashboard') }}">
+        <button>Back</button>
+    </a>
+    
+
+{% endblock %}

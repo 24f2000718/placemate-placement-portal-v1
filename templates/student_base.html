@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='assets/PM.png') }}">
     <title>{% block title %} PlaceMate {% endblock %}</title>
     
     <!-- Bootstrap CSS -->
@@ -39,10 +40,10 @@
 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
-                        <li lass="nav-item"><a class="nav-link" href="#">Applied</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="#">Profile</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="#">*****</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('students.applied_drives') }}">Applied</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('students.profile') }}">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">*****</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.logout') }}">Logout</a></li>
                     </ul>
                 </div>
              </div>

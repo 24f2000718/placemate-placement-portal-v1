@@ -1,0 +1,46 @@
+{% extends "admin_base.html" %}
+
+{% block title %} Admin | Drives | PlaceMate {% endblock %}
+
+{% block main %}
+
+<h2>All Drives: {{ drives|length }}</h2>
+
+<a href="{{ url_for('admin.dashboard') }}">Back</a>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Drive</th>
+<th>Role</th>
+<th>Company</th>
+<th>Location</th>
+<th>Status</th>
+<th>Details</th>
+</tr>
+
+{% for d in drives %}
+
+<tr>
+
+<td>{{ d.d_id }}</td>
+<td>{{ d.drive_name }}</td>
+<td>{{ d.job_role }}</td>
+<td>{{ d.company.company_name }}</td>
+<td>{{ d.location }}</td>
+<td>{{ d.status }}</td>
+
+<td>
+<a href="{{ url_for('admin.drive_details', d_id=d.d_id) }}">
+<button>Details</button>
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{%endblock %}

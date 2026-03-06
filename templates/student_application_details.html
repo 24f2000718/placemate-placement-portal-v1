@@ -1,0 +1,63 @@
+{% extends "student_base.html" %}
+
+{% block title %} Student | Application | PlaceMate{% endblock %}
+
+{% block main %}
+
+<h2>Application Details</h2>
+
+<hr>
+
+<h3>{{ application.drive.drive_name }}</h3>
+
+<p><strong>Company:</strong> {{ application.drive.company.company_name }}</p>
+
+<p><strong>Role:</strong> {{ application.drive.job_role }}</p>
+
+<p><strong>Eligibility:</strong> {{ application.drive.eligibility_criteria }}</p>
+
+<p><strong>Skills Required:</strong> {{ application.drive.skills_required }}</p>
+
+<p><strong>Location:</strong> {{ application.drive.location }}</p>
+
+<p><strong>Salary:</strong> {{ application.drive.salary }}</p>
+
+<p><strong>Application Deadline:</strong> {{ application.drive.application_deadline }}</p>
+
+<p><strong>Description:</strong></p>
+<p>{{ application.drive.job_description }}</p>
+
+<hr>
+
+<h3>Application Status</h3>
+
+<p>
+<strong>Status:</strong>
+
+{% if application.application_status == "Accepted" %}
+<span style="color:green;">{{application.application_status}}</span>
+{% elif application.application_status == "Rejected" %}
+<span style="color:red;">{{application.application_status}}</span>
+{% else %}
+<span style="color:orange;">{{application.application_status}}</span>
+{% endif %}
+
+</p>
+
+<p><strong>Applied On:</strong> {{ application.application_date }}</p>
+
+<p><strong>Remark:</strong> 
+{% if application.remarks %}
+    {{ application.remarks }}
+{% else %}
+    No remarks yet
+{% endif %}
+</p>
+
+<br>
+
+<a href="{{ url_for('students.applied_drives') }}">
+    <button>Back to Applied Drives</button>
+</a>
+
+{% endblock %}

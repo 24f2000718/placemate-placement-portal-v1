@@ -4,7 +4,7 @@
 
 {% block main %}
 
-    <h1 class="text-center mt-2" >
+    <h1 class="mt-2" >
         Hello Admin
     </h1>
 
@@ -15,7 +15,11 @@
         <p>Total Applications: {{ total_applications }}</p>
     </div>
 
-    <h3 class="mt-4">Pending Approval Companies</h3>
+    <hr>
+    
+    <h3 class="mt-4">Pending Approval Companies: {{ pending_companies|length }}</h3>
+
+    <hr>
 
     <table border="1">
         <tr>
@@ -28,7 +32,8 @@
 
         
         {% for c in pending_companies %}
-
+        
+        
         <tr>
             <td>{{ c.c_id }}</td>
             <td>{{ c.company_name }}</td>
@@ -55,7 +60,9 @@
     <br><br>
     <hr>
 
-    <h3 class="mt-4">Pending Drives</h3>
+    <h3 class="mt-4">Pending Drives: {{ pending_drives|length }}</h3>
+
+    <hr>
 
     <table border="1">
         <tr>
@@ -73,7 +80,7 @@
         <tr>
             <td>{{ d.d_id }}</td>
             <td>{{ d.drive_name }}</td>
-            <td>{{ d.company_name }}</td>
+            <td>{{ d.company.company_name }}</td>
             <td>{{ d.job_role }}</td>
             <td>{{ d.application_deadline }}</td>
             <td>{{ d.status}}</td>

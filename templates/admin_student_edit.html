@@ -1,0 +1,48 @@
+{% extends "admin_base.html" %}
+
+{% block title %} Admin | Student Details | PlaceMate {% endblock %}
+
+{% block main %}
+    <div>
+
+        <h3> Name  {{ student.full_name }}</h3>
+
+        <p><b>S_id :</b> {{ student.s_id }}</p>
+        
+        <p><b>Department :</b> {{ student.dept }}</p>
+        
+    </div>
+        
+    <h2>Edit Student</h2>
+    <form method="POST" action="{{ url_for('admin.student_edit', s_id = student.s_id) }}">
+        <div class="mb-3">
+            <label for = "academic_year" class="form-label" >Year</label>
+            <input type="text" class="form-control" id="academic_year" name="academic_year" value="{{student.academic_year}}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="cgpa" class="form-label">CGPA</label>
+            <input type="text" class="form-control" id="cgpa" name="cgpa" value="{{student.cgpa}}" required>
+        </div>
+        
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <div>
+        <a href="{{ url_for('admin.student_details', s_id=student.s_id) }}">
+        
+        <button class="back">
+        
+        Back
+        
+        </button>
+        
+        </a>
+        
+    </div>
+ 
+
+{%endblock %}
+
+

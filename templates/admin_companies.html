@@ -1,0 +1,68 @@
+{% extends "admin_base.html" %}
+
+{% block title %} Admin | Companies | PlaceMate {% endblock %}
+
+{% block main %}
+
+<form method="GET" action="{{ url_for('admin.companies') }}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by name or ID">
+    <button type="submit">Search</button>
+    {% if query %}
+        <a href="{{ url_for('admin.companies') }}">Clear</a>
+    {% endif %}
+</form>
+
+<h2>Companies</h2>
+
+<a href="/admin">Back</a>
+
+<table border="1">
+
+<tr>
+<th>C_id</th>
+<th>Name</th>
+<th>Hr Contact</th>
+<th>website</th>
+<th>Status</th>
+<th>Job Postings</th>
+<th>Block</th>
+</tr>
+
+{% for c in companies %}
+
+<tr>
+
+<td>{{ c.c_id }}</td>
+<td>{{ c.company_name }}</td>
+<td>{{ c.hr_contact }}</td>
+<td>{{ c.website }}</td>
+<td>{{ c.approval_status }}</td>
+<td>
+    <a href="{{ url_for('admin.company_drives', c_id=c.c_id) }}">
+        <button>Job postings</button>
+        </a>
+</td>
+<td>
+    <!-- is_active is a boolean field in the Company model that indicates whether the company is active or blocked. -->
+    {% if c.user.is_active %}
+    <a href="{{ url_for('admin.block_company', c_id=c.c_id) }}">
+        <button onclick="return confirm('Are you sure you want to block this company?')">
+        Block
+        </button>
+        </a>
+    {% else %}
+    <a href="{{ url_for('admin.unblock_company', c_id=c.c_id) }}">
+        <button onclick="return confirm('Are you sure you want to unblock this company?')">
+        Unblock
+        </button>
+        </a>
+    {% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{%endblock %}

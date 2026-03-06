@@ -1,6 +1,6 @@
 {% extends "company_base.html" %}
 
-{% block title %} Company | Add Drive | PlaceMate{% endblock %}
+{% block title %} Company | Add Drive | PlaceMate {% endblock %}
 
 {% block main %}
 
@@ -12,44 +12,39 @@
             <input type="text" class="form-control" id="drive_name" name="drive_name" required>
         </div>
 
-        <div>
-            <label for="drive_name" class="form-label">Drive Name</label>
-            <input type="text" class="form-control" id="drive_name" name="drive_name" required>
-        </div>
-
-        <div>
+        <div class="mb-3">
             <label for="job_role" class="form-label">Job Role</label>
             <input type="text" class="form-control" id="job_role" name="job_role" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="eligibility_criteria" class="form-label">Eligibility Criteria</label>
             <input type="text" class="form-control" id="eligibility_criteria" name="eligibility_criteria" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="location" class="form-label">Location</label>
             <input type="text" class="form-control" id="location" name="location" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="sqkills_required" class="form-label">Skills Required</label>
             <input type="text" class="form-control" id="skills_required" name="skills_required" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="salary" class="form-label">Salary</label>
             <input type="text" class="form-control" id="salary" name="salary" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="application_deadline" class="form-label">Application Deadline</label>
             <input type="date" class="form-control" id="application_deadline" name="application_deadline" required>
         </div>
 
-        <div>
+        <div class="mb-3">
             <label for="job_description" class="form-label">Job Description</label>
-            <textarea class="form-control" id="job_description" name="job_description" rows="4"></textarea required>
+            <textarea class="form-control" id="job_description" name="job_description" required></textarea>
         </div>
 
         <button type="submit">Submit</button>

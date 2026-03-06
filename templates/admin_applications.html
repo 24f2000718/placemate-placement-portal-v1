@@ -1,0 +1,40 @@
+{% extends "admin_base.html" %}
+
+{% block title %} Admin | Applications | PlaceMate {% endblock %}
+
+{% block main %}
+
+    <h2> All Applications: {{ applications|length }}</h2>
+
+    <a href="{{ url_for('admin.dashboard') }}">Back</a>
+
+    <table border="1">
+        <tr>
+            <th>Application_ID</th>
+            <th>Student Name</th>
+            <th>Drive Name</th>
+            <th>Company Name</th>
+            <th>Job Role</th>
+            <th>Status</th>
+            <th>Details</th>
+        </tr>
+
+        {% for a in applications %}
+        <tr>
+            <td>{{ a.a_id }}</td>
+            <td>{{ a.student.full_name }}</td>
+            <td>{{ a.drive.drive_name }}</td>
+            <td>{{ a.drive.company.company_name }}</td>
+            <td>{{ a.drive.job_role }}</td>
+            <td>{{ a.application_status }}</td>
+
+            <td>
+                <a href="{{ url_for('admin.application_details', s_id =a.s_id , a_id = a.a_id) }}">
+                    <button>Details</button>
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{%endblock %}

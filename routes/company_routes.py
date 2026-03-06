@@ -20,7 +20,7 @@ def company_required(func):
         company = Company.query.filter_by(uid=user.id).first()
 
         if not company.approval_status:
-            flash
+            flash('Your company registration is pending approval', 'warning')
             return redirect(url_for('auth.home'))
 
         return func(*args, **kwargs)
@@ -101,7 +101,15 @@ def add():
 @company_required
 def close(d_id):
 
+    user = User.query.get(session['user_id'])
+    company = Company.query.filter_by(uid=user.id).first()
     drive = Drive.query.get_or_404(d_id)
+    
+    if drive.c_id != company.c_id:
+        flash("Unauthorized", "danger")
+        return redirect(url_for('company.dashboard'))
+
+    
 
     drive.status = "closed"
 
@@ -163,4 +171,42 @@ def edit_drive(d_id):
         return redirect(url_for('company.drive_details', drive_id=d_id))
 
     return render_template("company_edit_drive.html", drive=drive)
+
+@company.route('/drive/<int:drive_id>/<int:a_id>', methods=['GET','POST'])
+@company_required
+def application_details(drive_id, a_id):
+
+    application = Application.query.get_or_404(a_id)
+
+    student = Students.query.get(application.s_id)
+
+    if request.method == "POST":
+
+        status = request.form.get("status")
+        remark = request.form.get("remark")
+
+        if status:
+            application.application_status = status
+
+        if remark:
+            application.remarks = remark
+
+        db.session.commit()
+
+        flash("Application updated", "success")
+
+        return redirect(url_for(
+            'company.application_details',
+            drive_id=drive_id,
+            a_id=a_id
+        ))
+
+    return render_template(
+        "company_student_details.html",
+        student=student,
+        application=application,
+        drive_id=drive_id
+    )
+
+
 

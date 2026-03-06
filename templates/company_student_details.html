@@ -1,0 +1,81 @@
+{% extends "company_base.html" %}
+
+{% block title %} Company | Drive Application | PlaceMate{% endblock %}
+
+{% block main %}
+
+<div>
+
+    <p><b>Student Name</b> : {{ student.full_name }}</p>
+    
+    <p><b>Department</b> : {{ student.dept }}</p>
+    
+    <p><b>Year</b> : {{ student.academic_year }}</p>
+    
+    <p><b>CGPA</b> : {{ student.cgpa }}</p>
+    
+    <p><b>Skills</b> : {{ student.skills }}</p>
+    
+    <p><b>Contact Number</b> : {{ student.contact_number }}</p>
+    
+
+    <a href="#">  
+    <button>View Resume</button>     <!--  will change later -->
+    </a>
+    
+    </div>
+    
+    <hr>
+    
+    <h3>Update Application Status</h3>
+    
+    <form method="POST">
+    
+    <select name="status">
+    
+    <option value="Applied" {% if application.application_status=='Applied' %}selected{% endif %}>Applied</option>
+    
+    <option value="Shortlisted" {% if application.application_status=='Shortlisted' %}selected{% endif %}>Shortlisted</option>
+    
+    <option value="Interview" {% if application.application_status=='Interview' %}selected{% endif %}>Interview</option>
+    
+    <option value="Accepted" {% if application.application_status=='Accepted' %}selected{% endif %}>Accepted</option>
+    
+    <option value="Rejected" {% if application.application_status=='Rejected' %}selected{% endif %}>Rejected</option>
+    
+    </select>
+    
+    <br><br>
+    
+    <button onclick="return confirm('Update application status?')">
+    Save Status
+    </button>
+    
+    </form>
+    
+    <hr>
+    
+    <h3>Add Remark</h3>
+    
+    <form method="POST">
+    
+    <textarea name="remark">{{ application.remarks }}</textarea>
+    
+    <br>
+    
+    <button onclick="return confirm('Save this remark?')">
+    Save Remark
+    </button>
+    
+    </form>
+    
+    <br>
+    
+    <a href="{{ url_for('company.drive_details', drive_id=drive_id) }}">
+        <button>Back</button> 
+    </a>
+
+    </div>
+    
+
+{% endblock %}

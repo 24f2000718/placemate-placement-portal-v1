@@ -1,0 +1,57 @@
+{% extends "student_base.html" %}
+
+{% block title %} Student | Applied Drives | PlaceMate{% endblock %}
+
+{% block main %}
+
+<h2>Applied Drives: {{ applications|length }}</h2>
+
+<hr>
+
+{% if applications %}
+
+<table border="1">
+
+    <tr>
+        <th>Drive Name</th>
+        <th>Role</th>
+        <th>Company</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for application in applications %}
+
+    <tr>
+
+        <td>{{ application.drive.drive_name }}</td>
+
+        <td>{{ application.drive.job_role }}</td>
+
+        <td>{{ application.drive.company.company_name }}</td>
+
+        <td>{{ application.drive.location }}</td>
+
+        <td>{{ application.application_status }}</td>
+
+        <td>
+            <a href="{{ url_for('students.application_details', a_id=application.a_id) }}">
+                <button>View Details</button>
+            </a>
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>You have not applied to any drives yet.</p>
+
+{% endif %}
+
+
+{% endblock %}

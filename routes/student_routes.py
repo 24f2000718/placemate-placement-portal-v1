@@ -30,10 +30,43 @@ def dashboard():
 
     # get approved and active drives
     drives = Drive.query.filter(Drive.status == 'approved', Drive.application_deadline >= date.today()).all()
-    print("All drives:", Drive.query.all())
-    print("Filtered drives:", drives)
 
     return render_template('student_dashboard.html', drives = drives, student = student, session=session)
+
+@students.route('/profile', methods=['GET', 'POST'])
+@student_required
+def profile():
+
+    user = User.query.get(session['user_id'])
+    student = Students.query.filter_by(uid=user.id).first()
+
+    if not student:
+        flash('Student profile not found', 'danger')
+        return redirect(url_for('students.dashboard'))
+
+    if request.method == 'POST':
+
+        student.full_name = request.form.get('full_name')
+        student.dept = request.form.get('dept')
+        student.academic_year = request.form.get('academic_year')
+
+        cgpa = request.form.get('cgpa')
+        student.cgpa = float(cgpa) if cgpa else None
+
+        student.skills = request.form.get('skills')
+        student.contact_number = request.form.get('contact_number')
+        student.resume = request.form.get('resume')
+
+        try:
+            db.session.commit()
+            flash('Profile updated successfully', 'success')
+        except Exception:
+            db.session.rollback()
+            flash('Error updating profile', 'danger')
+
+        return redirect(url_for('students.profile'))
+
+    return render_template('student_profile.html', student=student)
 
 
 @students.route('/drive/<int:drive_id>', methods=['GET', 'POST'])
@@ -73,8 +106,6 @@ def apply_drive(drive_id):
     if existing_application:
         flash('You have already applied for this drive', 'warning')
         return redirect(url_for('students.drive_details', drive_id=drive_id))
-    
-    applied = True if existing_application else False
 
     new_application = Application(s_id=student.s_id, d_id=drive.d_id)
     db.session.add(new_application)
@@ -82,4 +113,34 @@ def apply_drive(drive_id):
 
     flash('Application submitted successfully', 'success')
     return redirect(url_for('students.drive_details', drive_id=drive_id))
+
+@students.route('/applied_drives')
+@student_required
+def applied_drives():
+
+    user = User.query.get(session['user_id'])
+    student = Students.query.filter_by(uid=user.id).first()
+
+    applications = Application.query.filter_by(s_id=student.s_id).all()
+
+    return render_template('student_applied_drives.html', student = student, applications=applications)
+
+
+@students.route('/applied_drives/<int:a_id>')
+@student_required
+def application_details(a_id):
+
+    user = User.query.get(session['user_id'])
+
+    student = Students.query.filter_by(uid=user.id).first()
+    
+    application = Application.query.get(a_id)
+
+    if not application:
+        flash('Application not found', 'danger')
+        return redirect(url_for('students.applied_drives'))
+
+    drive = Drive.query.get(application.d_id)
+
+    return render_template('student_application_details.html', student = student, application=application, drive=drive)
 

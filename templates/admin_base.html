@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="{{ url_for('static', filename='assets/PM.png') }}">
     <title>{% block title %} PlaceMate {% endblock %}</title>
     
     <!-- Bootstrap CSS -->
@@ -39,11 +40,11 @@
 
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
-                        <li lass="nav-item"><a class="nav-link" href="#">Companies</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="#">Students</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="#">Drives</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="#">Applications</a></li>
-                        <li lass="nav-item"><a class="nav-link" href="{{ url_for('auth.logout')}}">Logout</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.companies') }}">Companies</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.students') }}">Students</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.drives') }}">Drives</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.applications') }}">Applications</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.logout')}}">Logout</a></li>
                     </ul>
                 </div>
              </div>
