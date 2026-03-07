@@ -4,42 +4,45 @@
 
 {% block main %}
 
-<h2>edit Job Posting</h2>
+    <a href="{{ url_for('company.drive_details', drive_id=drive.d_id) }}">
+        <button class="btn" style="font-size: 18px;" >Back</button>
+    </a>
+        
 
-<form method="POST">
+    
 
-<label>Drive Name</label>
-<input type="text" name="drive_name" value="{{drive.drive_name}}"><br><br>
+    <div class="container mt-5">
+        <h2>Edit Job Posting</h2> <br>
+        <form method="POST">
 
-<label>Role</label>
-<input type="text" name="role" value="{{drive.job_role}}"><br><br>
+            <label class="form-label">Drive Name</label>
+            <input type="text" class="form-control" name="drive_name" value="{{drive.drive_name}}"><br>
 
-<label>Eligibility</label>
-<input type="text" name="eligibility" value="{{drive.eligibility_criteria}}"><br><br>
+            <label class="form-label">Role</label>
+            <input type="text" class="form-control" name="role" value="{{drive.job_role}}"><br>
 
-<label>Location</label>
-<input type="text" name="location" value="{{drive.location}}"><br><br>
+            <label class="form-label">Eligibility</label>
+            <input type="text" class="form-control" name="eligibility" value="{{drive.eligibility_criteria}}"><br>
 
-<label>Skills Required</label>
-<input type="text" name="skills" value="{{drive.skills_required}}"><br><br>
+            <label class="form-label">Location</label>
+            <input type="text" class="form-control" name="location" value="{{drive.location}}"><br>
 
-<label>Salary</label>
-<input type="text" name="salary" value="{{drive.salary}}"><br><br>
+            <label class="form-label">Skills Required</label>
+            <input type="text" class="form-control" name="skills" value="{{drive.skills_required}}"><br>
 
-<label>Application Deadline</label>
-<input type="date" name="application_deadline" value="{{drive.application_deadline}}"><br><br>
+            <label class="form-label">Salary</label>
+            <input type="text" class="form-control" name="salary" value="{{drive.salary}}"><br>
 
-<label>Description</label>
-<textarea name="description">{{drive.job_description}}</textarea>
+            <label class="form-label">Application Deadline</label>
+            <input type="date" class="form-control" name="application_deadline" value="{{drive.application_deadline}}"><br><br>
 
-<button type="submit">Submit</button>
+            <label class="form-label">Description</label>
+            <textarea class="form-control" name="description">{{drive.job_description}}</textarea> <br>
 
-</form>
+            <button style="margin-bottom: 25px;" class="btn btn-detail" type="submit">Submit</button>
 
-<br>
+        </form>
+    </div>
 
-<a href="{{ url_for('company.drive_details', drive_id=drive.d_id) }}">
-<button>Back</button>
-</a>
 
 {% endblock %}

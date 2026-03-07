@@ -4,60 +4,79 @@
 
 {% block main %}
 
-<h2>Application Details</h2>
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Application Details</h3>
+        </div>
 
-<hr>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Eligibility</th>
+                    <th>Company</th>
+                    <th>Salary</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <tr>
+                    <td>{{ drive.drive_name }}</td>
+                    <td>{{ drive.job_role }}</td>
+                    <td>{{ drive.eligibility_criteria }}</td>
+                    <td>{{ drive.company.company_name }}</td>
+                    <td>{{ drive.salary }}</td>
+                    <td>{{ drive.location }}</td>
+                    <td>{{ drive.application_deadline }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <hr>
 
-<h3>{{ application.drive.drive_name }}</h3>
+        <div class="detail-body">
+            <div class="job-description-block">
+                <p>Job Description</p>
+                <div class="jd-text">{{ drive.job_description }}</div>
+            </div>
+        </div>
 
-<p><strong>Company:</strong> {{ application.drive.company.company_name }}</p>
+    </div>
+    
+    <hr>
+    
+    <h3>Application Status</h3>
+    
+    <p>
+    <strong>Status:</strong>
+    
+    {% if application.application_status == "Accepted" %}
+    <span style="color:green;">{{application.application_status}}</span>
+    {% elif application.application_status == "Rejected" %}
+    <span style="color:red;">{{application.application_status}}</span>
+    {% else %}
+    <span style="color:orange;">{{application.application_status}}</span>
+    {% endif %}
+    
+    </p>
+    
+    <p><strong>Applied On:</strong> {{ application.application_date }}</p>
+    
+    <p><strong>Remark:</strong> 
+    {% if application.remarks %}
+        {{ application.remarks }}
+    {% else %}
+        No remarks yet
+    {% endif %}
+    </p>
+    
 
-<p><strong>Role:</strong> {{ application.drive.job_role }}</p>
-
-<p><strong>Eligibility:</strong> {{ application.drive.eligibility_criteria }}</p>
-
-<p><strong>Skills Required:</strong> {{ application.drive.skills_required }}</p>
-
-<p><strong>Location:</strong> {{ application.drive.location }}</p>
-
-<p><strong>Salary:</strong> {{ application.drive.salary }}</p>
-
-<p><strong>Application Deadline:</strong> {{ application.drive.application_deadline }}</p>
-
-<p><strong>Description:</strong></p>
-<p>{{ application.drive.job_description }}</p>
-
-<hr>
-
-<h3>Application Status</h3>
-
-<p>
-<strong>Status:</strong>
-
-{% if application.application_status == "Accepted" %}
-<span style="color:green;">{{application.application_status}}</span>
-{% elif application.application_status == "Rejected" %}
-<span style="color:red;">{{application.application_status}}</span>
-{% else %}
-<span style="color:orange;">{{application.application_status}}</span>
-{% endif %}
-
-</p>
-
-<p><strong>Applied On:</strong> {{ application.application_date }}</p>
-
-<p><strong>Remark:</strong> 
-{% if application.remarks %}
-    {{ application.remarks }}
-{% else %}
-    No remarks yet
-{% endif %}
-</p>
-
-<br>
 
 <a href="{{ url_for('students.applied_drives') }}">
-    <button>Back to Applied Drives</button>
+    <button class="btn btn-detail">Back to Applied Drives</button>
 </a>
 
 {% endblock %}

@@ -26,7 +26,7 @@
             </div>
             <div class="mb-3">
                 <label for="academic_year" class="form-label">Academic Year</label>
-                <input type="text" class="form-control" id="academic_year" name="academic_year">
+                <input type="text" class="form-control" id="academic_year" name="academic_year" required>
             </div>
             <div class="mb-3">
                 <label for="password" class="form-label">Password</label>
@@ -34,10 +34,10 @@
             </div>
             <div class="mb-3">
                 <label for="resume" class="form-label">Upload Resume (Drive URL)</label>
-                <input type="text" class="form-control" id="resume" name="resume">
+                <input type="text" class="form-control" id="resume" name="resume" required>
             </div>
             <a href="{{ url_for('auth.company_register') }}" class="btn btn-secondary">Register Your Company</a>
             <button type="submit" class="btn btn-primary">Register</button>
         </form>
-
+    </div>
 {%endblock %}

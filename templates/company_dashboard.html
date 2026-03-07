@@ -4,123 +4,154 @@
 
 {% block main %}
 
-    <h1 class="text-center mt-2" >
-        Hello {{ company.company_name }}
-    </h1>
+    <div  class="page-header">
+        <h1 class="mt-2" >
+            Hello {{ company.company_name }}
+        </h1>
+    </div>
 
     <!-- Add Job Posting -->
     <a href="{{ url_for('company.add') }}">
-        <button>Add Job Posting</button>
+        <button class="btn btn-detail" style="font-size: 18px;">Add Job Posting</button>
     </a>
 
-    <hr>
+    
 
-    <h3 class="mt-4" >Ongoing Job Postings: {{ ongoing|length }}</h3>
+     <!-- Ongoing Job Postings -->
+     <div class="section-card">
+        <div class="section-header">
+            <h3>Ongoing Job Postings</h3>
+            <span class="section-badge">{{ ongoing|length }}</span>
+        </div>
 
-    <table border="1">
-        <tr>
-            <th>Drive</th>
-            <th>Role</th>
-            <th>Location</th>
-            <th>Deadline</th>
-            <th>Status</th>
-            <th>Action</th>
-            <th>Action</th>
-        </tr>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-        {% for d in ongoing %}
-
-        <tr>
-            <td>{{ d.drive_name }}</td>
-            <td>{{ d.job_role }}</td>
-            <td>{{ d.location }}</td>
-            <td>{{ d.application_deadline }}</td>
-            <td>{{ d.status }}</td>
-            <td>
-                <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">Details</a>
-            </td>
-            <td>
-                <form method="POST" action="{{ url_for('company.close', d_id=d.d_id) }}">
-                    <button onclick="return confirm('Close this job posting?')">Close</button>
-                </form>
-            </td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    <hr>
-
-    <h3 class="mt-4" >Pending Job Postings: {{ pending|length }}</h3>
-
-    <table border="1">
-
-        <tr>
-            <th>Drive</th>
-            <th>Role</th>
-            <th>Location</th>
-            <th>Deadline</th>
-            <th>Status</th>
-            <th>Action</th>
-            <th>Action</th>
-        </tr>
-
-        {% for d in pending %}
-
-        <tr>
-            <td>{{ d.drive_name }}</td>
-            <td>{{ d.job_role }}</td>
-            <td>{{ d.location }}</td>
-            <td>{{ d.application_deadline }}</td>
-            <td>{{ d.status }}</td>
-            <td>
-                <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">Details</a>
-            </td>
-
-            <td>
-                <form method="POST" action="{{ url_for('company.close', d_id=d.d_id) }}">
-                    <button onclick="return confirm('Close this job posting?')">Close</button>
-                </form>
-            </td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
+            <tbody>
+            {% for d in ongoing %}
+                <tr>
+                    <td>{{ d.drive_name }}</td>
+                    <td>{{ d.job_role }}</td>
+                    <td>{{ d.location }}</td>
+                    <td>{{ d.application_deadline }}</td>
+                    <td>{{ d.status }}</td>
+                    <td>
+                        <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">
+                            <button class="btn btn-detail"> 
+                                Details 
+                            </button>
+                        </a>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('company.close', d_id=d.d_id) }}">
+                            <button class="btn btn-reject" onclick="return confirm('Close this job posting?')">Close</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
     <hr>
 
-    <h3 class="mt-4" >Closed / Rejected Job Postings: {{ closed|length }}</h3>
+    <!-- Pending Job Postings -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Pending Job Postings</h3>
+            <span class="section-badge">{{ pending|length }}</span>
+        </div>
 
-    <table border="1">
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-        <tr>
-            <th>Drive</th>
-            <th>Role</th>
-            <th>Location</th>
-            <th>Deadline</th>
-            <th>Status</th>
-            <th>Details</th>
-        </tr>
+            <tbody>
+            {% for d in pending %}
+                <tr>
+                    <td>{{ d.drive_name }}</td>
+                    <td>{{ d.job_role }}</td>
+                    <td>{{ d.location }}</td>
+                    <td>{{ d.application_deadline }}</td>
+                    <td>{{ d.status }}</td>
+                    <td>
+                        <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">
+                            <button class="btn btn-detail">
+                                Details
+                            </button>
+                        </a>
+                    </td>
 
-        {% for d in closed %}
+                    <td>
+                        <form method="POST" action="{{ url_for('company.close', d_id=d.d_id) }}">
+                            <button class="btn btn-reject" onclick="return confirm('Close this job posting?')">Close</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>    
+        </table>
+    </div>  
 
-        <tr>
-            <td>{{ d.drive_name }}</td>
-            <td>{{ d.job_role }}</td>
-            <td>{{ d.location }}</td>
-            <td>{{ d.application_deadline }}</td>
-            <td>{{ d.status }}</td>
-            <td>
-                <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">Details</a>
-            </td>
-        </tr>
+    <hr>
 
-        {% endfor %}
+    <!-- Closed / Rejected Job Postings -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Closed / Rejected Job Postings</h3>
+            <span class="section-badge">{{ closed|length }}</span>
+        </div>
 
-    </table>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
 
-
+            <tbody>
+            {% for d in closed %}
+                <tr>
+                    <td>{{ d.drive_name }}</td>
+                    <td>{{ d.job_role }}</td>
+                    <td>{{ d.location }}</td>
+                    <td>{{ d.application_deadline }}</td>
+                    <td>{{ d.status }}</td>
+                    <td>
+                        <a href="{{url_for('company.drive_details' , drive_id= d.d_id)}}">
+                            <button class="btn btn-detail">
+                                Details
+                            </button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
 {% endblock %}

@@ -1,62 +1,82 @@
 {% extends "admin_base.html" %}
     
-    {% block title %} Admin | Drive Details | PlaceMate {% endblock %}
+{% block title %} Admin | Drive Details | PlaceMate {% endblock %}
     
-    {% block main %}
+{% block main %}
     
-        <h1 class="text-center mt-2" >
-            Drive Details
-        </h1>
-    
-        <table border="1">
+    <div>
+        <a href="{{ url_for('admin.drives') }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-            <tr>
-                <th>Drive</th>
-                <th>Role</th>
-                <th>Eligibility</th>
-                <th>Company</th>
-                <th>Salary</th>
-                <th>Location</th>
-                <th>Deadline</th>
-            </tr>
+    <br>
+    <!-- Drive Details -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Drive Details</h3>
+        </div>
+
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Eligibility</th>
+                    <th>Company</th>
+                    <th>Salary</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                </tr>
+            </thead>
             
-            <tr>
+            <tbody>
+                <tr>
+                    <td>{{ drive.drive_name }}</td>
+                    <td>{{ drive.job_role }}</td>
+                    <td>{{ drive.eligibility_criteria }}</td>
+                    <td>{{ drive.company.company_name }}</td>
+                    <td>{{ drive.salary }}</td>
+                    <td>{{ drive.location }}</td>
+                    <td>{{ drive.application_deadline }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <hr>
+
+        <div class="detail-body">
+            <div class="job-description-block">
+                <p>Job Description</p>
+                <div class="jd-text">{{ drive.job_description }}</div>
+            </div>
+        </div>
+
+    </div>
             
-                <td>{{ drive.drive_name }}</td>
-                <td>{{ drive.job_role }}</td>
-                <td>{{ drive.eligibility_criteria }}</td>
-                <td>{{ drive.company.company_name }}</td>
-                <td>{{ drive.salary }}</td>
-                <td>{{ drive.location }}</td>
-                <td>{{ drive.application_deadline }}</td>
+    <div class="status" style="margin: 20px;">
+        <span class="status-label"><strong>Status  : </strong></span>
+        <span style="
+                background-color: rgb(224, 221, 221);
+                color: rgb(84, 83, 83);
+                padding: 3px;
+                border-radius: 8px;">
+            <strong>{{ drive.status }} </strong>
+        </span>
+    </div>
+
+    <div>
+    {% if drive.status == "pending" %} 
+        <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='reject') }}" style="display:inline;">
+            <button class="btn btn-reject" onclick="return confirm('Reject this drive?')">Reject</button>
+        </form>
+        
+        <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='accept') }}" style="display:inline;">
+            <button class="btn btn-accept" onclick="return confirm('Accept this drive?')">Accept</button>
+        </form>
+    {% endif %}
+    </div>
             
-            </tr>
-            
-            </table>
-            
-            <br>
-            
-            <p><b>Job Description</b></p>
-            
-            <p>{{ drive.job_description }}</p>
-            
-            <br>
-            
-            <p>Status : {{ drive.status }}</p>
-            
-            <br>
-            
-            {% if drive.status == "pending" %}
-            
-            <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='reject') }}" style="display:inline;">
-            <button onclick="return confirm('Reject this drive?')">Reject</button>
-            </form>
-            
-            <form method="POST" action="{{ url_for('admin.drive_action', d_id=drive.d_id, action='accept') }}" style="display:inline;">
-            <button onclick="return confirm('Accept this drive?')">Accept</button>
-            </form>
-            
-            {% endif %}
-            
-    
     {% endblock %}

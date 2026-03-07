@@ -4,94 +4,82 @@
 
 {% block main %}
 
-<div>
+    <div>
+        <a href="{{ url_for('admin.companies') }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-    <h3>Company Name {{ company.company_name }}</h3>
+    <div class="page-header">
+        <h1 class="mt-2" >
+            {{ company.company_name }}
+        </h1>
+        <p><b>Website:</b> {{ company.website }}</p>
     
-    <p><b>Website:</b> {{ company.website }}</p>
-    
-    <p><b>HR Contact :</b> {{ company.hr_contact }}</p>
-    
-</div>
-    
-    
-<div>
-    
-    <h3>Job Postings: {{ drives|length }}</h3>
-    
-    <table>
-    
-    <tr>
-    <th>D_id</th>
-    <th>Drive Name</th>
-    <th>Role</th>
-    <th>Deadline</th>
-    <th>Location</th>
-    <th>Status</th>
-    <th>Action</th>
-    </tr>
-    
-    {% for d in drives %}
-    
-    <tr>
-    
-    <td>{{ d.d_id }}</td>
-    
-    <td>{{ d.drive_name }}</td>
-    
-    <td>{{ d.job_role }}</td>
-    
-    <td>{{ d.application_deadline }}</td>
-    
-    <td>{{ d.location }}</td>
-    
-    <td>{{ d.status }}</td>
-    
-    <td>
-    
-    <a href="{{ url_for('admin.drive_details', d_id=d.d_id) }}">
-        <button>
-            Detail
-        </button>
-    </a>
-    
-    </td>
-    
-    </tr>
-    
-    {% endfor %}
-    
-    </table>
-    
-</div>
-    
-    
-<div>
-    <!-- Check if company is blocked or not -->
-    {% if company.user.is_active %}
-    <a href="{{ url_for('admin.block_company', c_id=company.c_id) }}">
-        <button onclick="return confirm('Are you sure you want to block this company?')">
-        Block
-        </button>
-    </a>
-    {% else %}
-    <a href="{{ url_for('admin.unblock_company', c_id=company.c_id) }}">
-        <button onclick="return confirm('Are you sure you want to unblock this company?')">
-        Unblock
-        </button>
-    </a>
-    {% endif %}
-    
-</div>
+        <p><b>HR Contact :</b> {{ company.hr_contact }}</p>
+    </div>
 
-<div>
-    <a href="{{ url_for('admin.companies') }}">
-        <button class="back">
-            Back
-        </button>
-    </a>
     
-</div>
+    <div>
+        <!-- Check if company is blocked or not -->
+        {% if company.user.is_active %}
+        <a href="{{ url_for('admin.block_company', c_id=company.c_id) }}">
+            <button class="btn btn-reject" onclick="return confirm('Are you sure you want to block this company?')">
+            Block
+            </button>
+        </a>
+        {% else %}
+        <a href="{{ url_for('admin.unblock_company', c_id=company.c_id) }}">
+            <button class="btn btn-accept" onclick="return confirm('Are you sure you want to unblock this company?')">
+            Unblock
+            </button>
+        </a>
+        {% endif %}   
+    </div>
+
+    <br>
+    <!-- Companies -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Job Postings</h3>
+        </div>
+
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>D_id</th>
+                    <th>Drive Name</th>
+                    <th>Role</th>
+                    <th>Deadline</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                {% for d in drives %}
+                <tr>           
+                    <td>{{ d.d_id }}</td>           
+                    <td>{{ d.drive_name }}</td>           
+                    <td>{{ d.job_role }}</td>           
+                    <td>{{ d.application_deadline }}</td>           
+                    <td>{{ d.location }}</td>           
+                    <td>{{ d.status }}</td>            
+                    <td>           
+                        <a href="{{ url_for('admin.drive_details', d_id=d.d_id) }}">
+                            <button class="btn btn-detail">
+                                Detail
+                            </button>
+                        </a>  
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>    
+    </div>
     
 
 

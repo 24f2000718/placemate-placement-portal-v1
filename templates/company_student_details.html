@@ -4,26 +4,36 @@
 
 {% block main %}
 
-<div>
+    <div>
+        <a href="{{ url_for('company.drive_details', drive_id=application.drive.d_id) }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-    <p><b>Student Name</b> : {{ student.full_name }}</p>
-    
-    <p><b>Department</b> : {{ student.dept }}</p>
-    
-    <p><b>Year</b> : {{ student.academic_year }}</p>
-    
-    <p><b>CGPA</b> : {{ student.cgpa }}</p>
-    
-    <p><b>Skills</b> : {{ student.skills }}</p>
-    
-    <p><b>Contact Number</b> : {{ student.contact_number }}</p>
-    
+    <div class="page-header">
+        <h1 class="mt-2" >
+            Student Application 
+        </h1>
+        <br>
+        <p><b>Student Name :</b> {{student.full_name}}</p>
+        <p><b>Department :</b> {{ student.dept }}</p>
+        
+        <p><b>Year :</b> {{ student.academic_year }}</p>
+        
+        <p><b>CGPA :</b> {{ student.cgpa }}</p>
+        
+        <p><b>Contact No. :</b> {{ student.contact_number }}</p>
+        
+        <p><b>skills :</b> {{ student.skills }}</p>
+    </div>
 
-    <a href="#">  
-    <button>View Resume</button>     <!--  will change later -->
+    <hr>
+    <a href="{{ student.resume}}">  
+        <button class="btn btn-detail">View Resume</button>     <!--  will change later -->
     </a>
     
-    </div>
     
     <hr>
     
@@ -47,7 +57,7 @@
     
     <br><br>
     
-    <button onclick="return confirm('Update application status?')">
+    <button class="btn btn-detail" onclick="return confirm('Update application status?')">
     Save Status
     </button>
     
@@ -55,27 +65,19 @@
     
     <hr>
     
-    <h3>Add Remark</h3>
-    
     <form method="POST">
+        <label for="remark" class="form-label">Add Remark</label>
+        <textarea name="remark" class="form-control">{{ application.remarks }}</textarea>
     
-    <textarea name="remark">{{ application.remarks }}</textarea>
+        <br>
     
-    <br>
-    
-    <button onclick="return confirm('Save this remark?')">
-    Save Remark
-    </button>
-    
+        <button class="btn btn-detail" onclick="return confirm('Save this remark?')">
+        Save Remark
+        </button>
     </form>
     
     <br>
     
-    <a href="{{ url_for('company.drive_details', drive_id=drive_id) }}">
-        <button>Back</button> 
-    </a>
-
-    </div>
     
 
 {% endblock %}

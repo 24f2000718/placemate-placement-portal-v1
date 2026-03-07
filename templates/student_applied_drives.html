@@ -4,54 +4,55 @@
 
 {% block main %}
 
-<h2>Applied Drives: {{ applications|length }}</h2>
+    <!-- Back button-->
+    <div>
+        <a href="{{ url_for('students.dashboard') }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-<hr>
 
-{% if applications %}
+    <!-- Jobs applied -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Applied Jobs</h3>
+        </div>
+        
+        {% if applications %}
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>D_id</th>
+                    <th>Drive Name</th>
+                    <th>Role</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-<table border="1">
-
-    <tr>
-        <th>Drive Name</th>
-        <th>Role</th>
-        <th>Company</th>
-        <th>Location</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
-
-    {% for application in applications %}
-
-    <tr>
-
-        <td>{{ application.drive.drive_name }}</td>
-
-        <td>{{ application.drive.job_role }}</td>
-
-        <td>{{ application.drive.company.company_name }}</td>
-
-        <td>{{ application.drive.location }}</td>
-
-        <td>{{ application.application_status }}</td>
-
-        <td>
-            <a href="{{ url_for('students.application_details', a_id=application.a_id) }}">
-                <button>View Details</button>
-            </a>
-        </td>
-
-    </tr>
-
-    {% endfor %}
-
-</table>
-
-{% else %}
-
-<p>You have not applied to any drives yet.</p>
-
-{% endif %}
-
+            <tbody>
+            {% for a in applications %}
+                <tr>
+                    <td>{{ a.drive.d_id }}</td>
+                    <td>{{ a.drive.drive_name }}</td>       
+                    <td>{{ a.drive.job_role }}</td>     
+                    <td>{{ a.drive.location }}</td> 
+                    <td>{{ a.application_status }}</td>
+                    <td>
+                        <a href="{{ url_for('students.application_details', a_id=a.a_id) }}">
+                            <button class="btn btn-detail">View Details</button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>You have not applied to any drives yet.</p>
+        {% endif %}
+    </div>
 
 {% endblock %}

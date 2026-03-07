@@ -4,49 +4,71 @@
 
 {% block main %}
 
-<h3 class="mt-4" >{{ drive.company.company_name }}</h3>
+    <div>
+        <a href="{{ url_for('company.dashboard') }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-    <table border="1">
+    <!-- Drive Details -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Drive Details</h3>
+        </div>
 
-        <tr>
-            <th>D.no</th>
-            <th>D.name</th>
-            <th>Role</th>
-            <th>Salary</th>
-            <th>Location</th>
-            <th>Deadline</th>
-            <th>Status</th>
-        </tr>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>D.no</th>
+                    <th>D.name</th>
+                    <th>Role</th>
+                    <th>Salary</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
 
-        <tr>
-            <td>{{ drive.d_id }}</td>
-            <td>{{ drive.drive_name }}</td>
-            <td>{{ drive.job_role }}</td>
-            <td>{{ drive.salary }}</td>
-            <td>{{ drive.location }}</td>
-            <td>{{ drive.application_deadline }}</td>
-            <td>{{ drive.status }}</td>
-        </tr>
+            <tbody>
+                <tr>
+                    <td>{{ drive.d_id }}</td>
+                    <td>{{ drive.drive_name }}</td>
+                    <td>{{ drive.job_role }}</td>
+                    <td>{{ drive.salary }}</td>
+                    <td>{{ drive.location }}</td>
+                    <td>{{ drive.application_deadline }}</td>
+                    <td>{{ drive.status }}</td>
+                </tr>
+            </tbody>
+        </table>
 
-    </table>
+        <hr>
 
-    <h4>Job Description</h4>
-
-    <p>{{ drive.job_description }}</p>
+        <div class="detail-body">
+            <div class="job-description-block">
+                <p>Job Description</p>
+                <div class="jd-text">{{ drive.job_description }}</div>
+            </div>
+        </div>
+    </div>  
 
 
     {% if drive.status not in ["closed","rejected"] %} 
     <!-- try backend validation also  -->
 
     <form method="POST" action="{{ url_for('company.close', d_id=drive.d_id) }}">
-        <button class="close"
+        <button class="btn btn-reject"
         onclick="return confirm('Are you sure you want to close this drive?')">
             Close
         </button>
     </form >
 
+    <br>
+
     <form method="GET" action="{{ url_for('company.edit_drive', d_id=drive.d_id) }}">  
-        <button class="edit">
+        <button class="btn btn-detail">
             Edit
         </button>
     </form>
@@ -55,44 +77,45 @@
     {% endif %}
 
 
-
-
-
-
     <hr>
 
-    <h3 class="mt-4">Applications: {{ applications|length }}</h3>
+    <!-- Drive Applications -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Drive Details</h3>
+            <span class="section-badge">{{ applications|length }}</span>
+        </div>
 
-    <table border="1">
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>S.no</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-        <tr>
-            <th>S.no</th>
-            <th>Name</th>
-            <th>Department</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
+            <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ app.student.full_name }}</td>
+                    <td>{{ app.student.dept }}</td>
+                    <td>{{ app.application_status }}</td>
+                    <td>
+                        <a href="{{ url_for('company.application_details', drive_id = drive.d_id, a_id=app.a_id) }}">
+                            <button class="btn btn-detail">
+                                View Details
+                            </button>
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
-        {% for app in applications %}
-        <tr>
-            <td>{{ loop.index }}</td>
-            <td>{{ app.student.full_name }}</td>
-            <td>{{ app.student.dept }}</td>
-            <td>{{ app.application_status }}</td>
-            <td>
-                <a href="{{ url_for('company.application_details', drive_id = drive.d_id, a_id=app.a_id) }}">
-                    <button class="details">
-                        View Details
-                    </button>
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
-
-    <!-- back  -->
-    <a href="{{ url_for('company.dashboard') }}">
-        <button class="back">Back to Dashboard</button>
-    </a>
 
 {% endblock %}

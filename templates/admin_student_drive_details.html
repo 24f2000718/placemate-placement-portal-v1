@@ -4,46 +4,71 @@
 
 {% block main %}
 
-    
-<div>
+    <div>
+        <a href="{{ url_for('admin.student_details', s_id=student.s_id) }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
 
-    <h3> Name {{ student.full_name }}</h3>
-    
-    <p><b>Department :</b> {{ student.dept }}</p>
-    
-    <p><b>Year :</b> {{ student.academic_year }}</p>
-    
-    <p><b>CGPA :</b> {{ student.cgpa }}</p>
-    
-    <p><b>Contact No. :</b> {{ student.contact_number }}</p>
-    
-    <p><b>skills :</b> {{ student.skills }}</p>
-    
+    <div class="page-header">
+        <h1 class="mt-2" >
+            {{ student.full_name }}
+        </h1>
+        <p><b>Department :</b> {{ student.dept }}</p>
+        
+        <p><b>Year :</b> {{ student.academic_year }}</p>
+        
+        <p><b>CGPA :</b> {{ student.cgpa }}</p>
+        
+        <p><b>Contact No. :</b> {{ student.contact_number }}</p>
+        
+        <p><b>skills :</b> {{ student.skills }}</p>
     </div>
     
-    
-    <h2>Application Details</h2>
-    
-    <hr>
-    
-    <h3>{{ application.drive.drive_name }}</h3>
-    
-    <p><strong>Company:</strong> {{ application.drive.company.company_name }}</p>
-    
-    <p><strong>Role:</strong> {{ application.drive.job_role }}</p>
-    
-    <p><strong>Eligibility:</strong> {{ application.drive.eligibility_criteria }}</p>
-    
-    <p><strong>Skills Required:</strong> {{ application.drive.skills_required }}</p>
-    
-    <p><strong>Location:</strong> {{ application.drive.location }}</p>
-    
-    <p><strong>Salary:</strong> {{ application.drive.salary }}</p>
-    
-    <p><strong>Application Deadline:</strong> {{ application.drive.application_deadline }}</p>
-    
-    <p><strong>Description:</strong></p>
-    <p>{{ application.drive.job_description }}</p>
+    <!-- Application Details -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Application Details</h3>
+        </div>
+
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Drive</th>
+                    <th>Role</th>
+                    <th>Eligibility</th>
+                    <th>Company</th>
+                    <th>Salary</th>
+                    <th>Location</th>
+                    <th>Deadline</th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <tr>
+                    <td>{{ drive.drive_name }}</td>
+                    <td>{{ drive.job_role }}</td>
+                    <td>{{ drive.eligibility_criteria }}</td>
+                    <td>{{ drive.company.company_name }}</td>
+                    <td>{{ drive.salary }}</td>
+                    <td>{{ drive.location }}</td>
+                    <td>{{ drive.application_deadline }}</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <hr>
+
+        <div class="detail-body">
+            <div class="job-description-block">
+                <p>Job Description</p>
+                <div class="jd-text">{{ drive.job_description }}</div>
+            </div>
+        </div>
+
+    </div>
     
     <hr>
     
@@ -71,20 +96,6 @@
         No remarks yet
     {% endif %}
     </p>
-    
-    
-    
-    
-    
-    <a href="{{ url_for('admin.student_details', s_id=student.s_id) }}">
-    
-    <button class="back">
-    
-    Back
-    
-    </button>
-    
-    </a>
     
 
 

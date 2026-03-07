@@ -4,38 +4,39 @@
 
 {% block main %}
 
-    <h2>Student Profile</h2>
-
-    <form method="POST">
-
-        <label>Name</label><br>
-        <input type="text" name="full_name" value="{{ student.full_name }}"><br><br>
-    
-        <label>Department</label><br>
-        <input type="text" name="dept" value="{{ student.dept }}"><br><br>
-    
-        <label>Year</label><br>
-        <input type="text" name="academic_year" value="{{ student.academic_year }}"><br><br>
-    
-        <label>CGPA</label><br>
-        <input type="text" name="cgpa" value="{{ student.cgpa }}"><br><br>
-    
-        <label>Skills</label><br>
-        <input type="text" name="skills" value="{{ student.skills }}"><br><br>
-    
-        <label>Contact Number</label><br>
-        <input type="text" name="contact_number" value="{{ student.contact_number }}"><br><br>
-    
-        <label>Resume URL</label><br>
-        <input type="text" name="resume" value="{{ student.resume }}"><br><br>
-    
-        <button type="submit">Update</button>
-    </form>
-    
-    <br>
     <a href="{{ url_for('students.dashboard') }}">
-        <button>Back</button>
+        <button class="btn" style="font-size: 18px;">Back</button>
     </a>
+
+    <div class="container mt-5">
+        <h2>Student Profile</h2>
+
+        <form method="POST">
+
+            <label class="form-label">Name</label><br>
+            <input type="text" class="form-control" name="full_name" value="{{ student.full_name }}"><br><br>
+        
+            <label class="form-label">Department</label><br>
+            <input type="text" class="form-control" name="dept" value="{{ student.dept }}"><br><br>
+        
+            <label class="form-label">Year</label><br>
+            <input type="text" class="form-control" name="academic_year" value="{{ student.academic_year }}"><br><br>
+        
+            <label class="form-label">CGPA</label><br>
+            <input type="text" class="form-control" name="cgpa" value="{{ student.cgpa }}"><br><br>
+        
+            <label class="form-label">Skills</label><br>
+            <input type="text" class="form-control" name="skills" value="{{ student.skills }}"><br><br>
+        
+            <label class="form-label">Contact Number</label><br>
+            <input type="text" class="form-control" name="contact_number" value="{{ student.contact_number }}"><br><br>
+        
+            <label class="form-label">Resume URL</label><br>
+            <input type="text" class="form-control" name="resume" value="{{ student.resume }}"><br><br>
+        
+            <button class="btn btn-detail" style="margin-bottom: 30px;" type="submit">Update</button>
+        </form>
+    </div>
     
 
 {% endblock %}

@@ -3,67 +3,76 @@
 {% block title %} Admin | Students | PlaceMate {% endblock %}
 
 {% block main %}
-
-<form method="GET" action="{{ url_for('admin.students') }}">
-    <input type="text" name="q" value="{{ query }}" placeholder="Search by name or ID">
-    <button type="submit">Search</button>
-    {% if query %}
-        <a href="{{ url_for('admin.students') }}">Clear</a>
-    {% endif %}
-</form>
-
-    <h2>Students</h2>
-
-    <table border="1">
-
-    <tr>
-    <th>S_id</th>
-    <th>Name</th>
-    <th>Department</th>
-    <th>Year</th>
-    <th>CGPA</th>
-    <th>Contact No.</th>
-    <th>History</th>
-    <th>Block</th>
-    </tr>
-
-    {% for s in students %}
-
-    <tr>
-
-    <td>{{ s.s_id }}</td>
-    <td>{{ s.full_name }}</td>
-    <td>{{ s.dept }}</td>
-    <td>{{ s.academic_year }}</td>
-    <td>{{ s.cgpa }}</td>
-    <td>{{ s.contact_number }}</td>
-    <td>
-        <a href="{{ url_for('admin.student_details', s_id=s.s_id) }}">
-            <button>Details</button>
-            </a>
-    </td>
-    <td>
-        <!-- is_active is a boolean field in the Company model that indicates whether the company is active or blocked. -->
-        {% if s.user.is_active %}
-        <a href="{{ url_for('admin.block_student', s_id=s.s_id) }}">
-            <button onclick="return confirm('Are you sure you want to block this Student?')">
-            Block
-            </button>
-            </a>
-        {% else %}
-        <a href="{{ url_for('admin.unblock_student', s_id=s.s_id) }}">
-            <button onclick="return confirm('Are you sure you want to unblock this Student?')">
-            Unblock
-            </button>
-            </a>
+  
+    <form method="GET" action="{{ url_for('admin.students') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by name or ID">
+        <button type="submit">Search</button>
+        {% if query %}
+            <a href="{{ url_for('admin.students') }}" class="btn-clear">Clear</a>
         {% endif %}
-    </td>
+    </form>
 
-    </tr>
+    <a href="{{ url_for('admin.dashboard') }}">
+        <button class="btn" style="font-size: 18px;">
+        Back
+        </button>
+    </a>
 
-    {% endfor %}
+    <!-- Students -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>Students</h3>
+        </div>
 
-    </table>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>S_id</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>CGPA</th>
+                    <th>Contact No.</th>
+                    <th>History</th>
+                    <th>Block</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for s in students %}
+                <tr>
+                    <td>{{ s.s_id }}</td>
+                    <td>{{ s.full_name }}</td>
+                    <td>{{ s.dept }}</td>
+                    <td>{{ s.academic_year }}</td>
+                    <td>{{ s.cgpa }}</td>
+                    <td>{{ s.contact_number }}</td>
+                    <td>
+                        <a href="{{ url_for('admin.student_details', s_id=s.s_id) }}">
+                            <button class="btn btn-detail">Details</button>
+                            </a>
+                    </td>
+                    <td>
+                        <!-- is_active is a boolean field in the Company model that indicates whether the company is active or blocked. -->
+                        {% if s.user.is_active %}
+                        <a href="{{ url_for('admin.block_student', s_id=s.s_id) }}">
+                            <button class="btn btn-reject" onclick="return confirm('Are you sure you want to block this Student?')">
+                            Block
+                            </button>
+                            </a>
+                        {% else %}
+                        <a href="{{ url_for('admin.unblock_student', s_id=s.s_id) }}">
+                            <button class="btn btn-accept" onclick="return confirm('Are you sure you want to unblock this Student?')">
+                            Unblock
+                            </button>
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>  
 
 
 {%endblock %}

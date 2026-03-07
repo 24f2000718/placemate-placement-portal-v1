@@ -4,37 +4,51 @@
 
 {% block main %}
 
-    <h2> All Applications: {{ applications|length }}</h2>
+    <a href="{{ url_for('admin.dashboard') }}">
+        <button class="btn" style="font-size: 18px;">
+        Back
+        </button>
+    </a>
 
-    <a href="{{ url_for('admin.dashboard') }}">Back</a>
+    <!-- All Applications -->
+    <div class="section-card">
+        <div class="section-header">
+            <h3>All Applications</h3>
+            <span class="section-badge">{{ applications|length }}</span>
+        </div>
 
-    <table border="1">
-        <tr>
-            <th>Application_ID</th>
-            <th>Student Name</th>
-            <th>Drive Name</th>
-            <th>Company Name</th>
-            <th>Job Role</th>
-            <th>Status</th>
-            <th>Details</th>
-        </tr>
+        <table class="datatable">
+            <thead>
+                <tr>
+                    <th>Application_ID</th>
+                    <th>Student Name</th>
+                    <th>Drive Name</th>
+                    <th>Company Name</th>
+                    <th>Job Role</th>
+                    <th>Status</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
 
-        {% for a in applications %}
-        <tr>
-            <td>{{ a.a_id }}</td>
-            <td>{{ a.student.full_name }}</td>
-            <td>{{ a.drive.drive_name }}</td>
-            <td>{{ a.drive.company.company_name }}</td>
-            <td>{{ a.drive.job_role }}</td>
-            <td>{{ a.application_status }}</td>
+            <tbody>
+                {% for a in applications %}
+                <tr>
+                    <td>{{ a.a_id }}</td>
+                    <td>{{ a.student.full_name }}</td>
+                    <td>{{ a.drive.drive_name }}</td>
+                    <td>{{ a.drive.company.company_name }}</td>
+                    <td>{{ a.drive.job_role }}</td>
+                    <td>{{ a.application_status }}</td>
 
-            <td>
-                <a href="{{ url_for('admin.application_details', s_id =a.s_id , a_id = a.a_id) }}">
-                    <button>Details</button>
-                </a>
-            </td>
-        </tr>
-        {% endfor %}
-    </table>
+                    <td>
+                        <a href="{{ url_for('admin.application_details', s_id =a.s_id , a_id = a.a_id) }}">
+                            <button class="btn btn-detail">Details</button>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
 {%endblock %}

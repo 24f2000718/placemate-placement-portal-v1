@@ -3,41 +3,69 @@
 {% block title %} Student | Drive Details | PlaceMate{% endblock %}
 
 {% block main %}
-    <h2>{{ drive.drive_name }}</h2>
+<div>
+    <a href="{{ url_for('students.dashboard') }}">
+        <button class="btn" style="font-size: 18px;">
+            Back
+        </button>
+    </a>
+</div>
 
-    <p><strong>Company:</strong> {{ drive.company.company_name }}</p>
+<br>
+<!-- Drive Details -->
+<div class="section-card">
+    <div class="section-header">
+        <h3>Drive Details</h3>
+    </div>
 
-    <p><strong>Job Role:</strong> {{ drive.job_role }}</p>
-
-    <p><strong>Eligibility:</strong> {{ drive.eligibility_criteria }}</p>
-
-    <p><strong>Skills Required:</strong> {{ drive.skills_required }}</p>
-
-    <p><strong>Salary:</strong> {{ drive.salary }}</p>
-
-    <p><strong>Location:</strong> {{ drive.location }}</p>
-
-    <p><strong>Application Deadline:</strong> {{ drive.application_deadline }}</p>
-
-    <p><strong>Description:</strong></p>
-    <p>{{ drive.job_description }}</p>
-
+    <table class="datatable">
+        <thead>
+            <tr>
+                <th>Drive</th>
+                <th>Role</th>
+                <th>Eligibility</th>
+                <th>Company</th>
+                <th>Salary</th>
+                <th>Location</th>
+                <th>Deadline</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <tr>
+                <td>{{ drive.drive_name }}</td>
+                <td>{{ drive.job_role }}</td>
+                <td>{{ drive.eligibility_criteria }}</td>
+                <td>{{ drive.company.company_name }}</td>
+                <td>{{ drive.salary }}</td>
+                <td>{{ drive.location }}</td>
+                <td>{{ drive.application_deadline }}</td>
+            </tr>
+        </tbody>
+    </table>
+    
     <hr>
+
+    <div class="detail-body">
+        <div class="job-description-block">
+            <p>Job Description</p>
+            <div class="jd-text">{{ drive.job_description }}</div>
+        </div>
+    </div>
+
+</div>
 
     <!-- Apply Section -->
 
     {% if applied %}
-        <button disabled>Already Applied</button>
+        <button disabled class="btn btn-detail" 
+        style="border-radius: 10px; margin:15px; padding:5px; font-size:18px;">
+            Already Applied 
+        </button>
     {% else %}
         <form method="POST" action="{{ url_for('students.apply_drive', drive_id = drive.d_id)}}">
-            <button type="submit">Apply</button>
+            <button type="submit" class="btn btn-detail" style="border-radius: 10px; margin:15px; padding:5px; font-size:18px;">Apply</button>
         </form>
     {% endif %}
-
-    <br><br>
-
-    <a href="{{ url_for('students.dashboard') }}">
-        <button>Back to Dashboard</button>
-    </a>
 
 {% endblock %}

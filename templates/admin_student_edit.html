@@ -3,14 +3,22 @@
 {% block title %} Admin | Student Details | PlaceMate {% endblock %}
 
 {% block main %}
+
+    
     <div>
-
-        <h3> Name  {{ student.full_name }}</h3>
-
-        <p><b>S_id :</b> {{ student.s_id }}</p>
-        
+        <a href="{{ url_for('admin.student_details', s_id=student.s_id) }}">
+            <button class="btn" style="font-size: 18px;">
+                Back
+            </button>
+        </a>
+    </div>
+    <br>
+    <div class="page-header">
+        <h1 class="mt-2" >
+        {{ student.full_name }}
+        </h1>
+        <p><b>S_ID :</b> {{student.s_id}} </p>
         <p><b>Department :</b> {{ student.dept }}</p>
-        
     </div>
         
     <h2>Edit Student</h2>
@@ -25,22 +33,10 @@
             <input type="text" class="form-control" id="cgpa" name="cgpa" value="{{student.cgpa}}" required>
         </div>
         
-        <button type="submit">Submit</button>
+        <button class="btn btn-detail" type="submit">Submit</button>
 
     </form>
 
-    <div>
-        <a href="{{ url_for('admin.student_details', s_id=student.s_id) }}">
-        
-        <button class="back">
-        
-        Back
-        
-        </button>
-        
-        </a>
-        
-    </div>
  
 
 {%endblock %}

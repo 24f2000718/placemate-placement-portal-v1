@@ -287,6 +287,7 @@ def application_details(s_id, a_id):
 
     student = Students.query.get_or_404(s_id)
     application = Application.query.get_or_404(a_id)
+    drive = Drive.query.get(application.d_id)
 
     if application.s_id != s_id:
         flash("Invalid application", "danger")
@@ -294,5 +295,6 @@ def application_details(s_id, a_id):
     return render_template(
         "admin_student_drive_details.html",
         application=application,
-        student=student
+        student=student,
+        drive=drive
     )

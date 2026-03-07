@@ -25,9 +25,9 @@ with app.app_context():
     db.create_all()
 
     if not User.query.filter_by(username="admin").first():
-        admin = User(username="admin", email="admin@gmail.com", role="admin")
-        admin.set_password("admin123")
-        db.session.add(admin)
+        admin_user = User(username="admin", email="admin@gmail.com", role="admin")
+        admin_user.set_password("admin123")
+        db.session.add(admin_user)
         db.session.commit()
         print("Admin Created")
 
