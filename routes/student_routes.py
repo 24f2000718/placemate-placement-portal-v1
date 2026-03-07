@@ -133,11 +133,10 @@ def application_details(a_id):
     user = User.query.get(session['user_id'])
     application = Application.query.get(a_id)
     student = Students.query.filter_by(uid=user.id).first()
-    
+
     if not application:
         flash('Application not found', 'danger')
         return redirect(url_for('students.applied_drives'))
-
 
     if application.s_id != student.s_id:
         flash('Unauthorized access', 'danger')
