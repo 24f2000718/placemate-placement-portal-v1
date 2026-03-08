@@ -31,7 +31,24 @@ def dashboard():
     # get approved and active drives
     drives = Drive.query.filter(Drive.status == 'approved', Drive.application_deadline >= date.today()).all()
 
-    return render_template('student_dashboard.html', drives = drives, student = student, session=session)
+    query = request.args.get('q', '').strip()
+
+    if query:
+        drives = Drive.query.join(Company).filter(
+            Drive.status == 'approved',
+            Drive.application_deadline >= date.today(),
+            db.or_(
+                Drive.job_role.ilike(f'%{query}%'),
+                Company.company_name.ilike(f'%{query}%')
+            )
+        ).all()
+    else:
+        drives = Drive.query.filter(
+            Drive.status == 'approved',
+            Drive.application_deadline >= date.today()
+        ).all()
+
+    return render_template('student_dashboard.html', drives = drives, query = query, student = student, session=session)
 
 @students.route('/profile', methods=['GET', 'POST'])
 @student_required

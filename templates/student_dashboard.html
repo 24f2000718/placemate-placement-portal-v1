@@ -7,6 +7,16 @@
 
     <hr>
 
+    <form method="GET" action="{{ url_for('students.dashboard') }}" class="search-form">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by Job Role or Company">
+        <button type="submit">Search</button>
+        {% if query %}
+            <a href="{{ url_for('students.dashboard') }}" class="btn-clear">Clear</a>
+        {% endif %}
+    </form>
+
+    <hr>
+
 
     {% if drives %}
 
