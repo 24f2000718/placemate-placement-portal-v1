@@ -56,7 +56,6 @@
 
 
     {% if drive.status not in ["closed","rejected"] %} 
-    <!-- try backend validation also  -->
 
     <form method="POST" action="{{ url_for('company.close', d_id=drive.d_id) }}">
         <button class="btn btn-reject"
@@ -82,7 +81,7 @@
     <!-- Drive Applications -->
     <div class="section-card">
         <div class="section-header">
-            <h3>Drive Details</h3>
+            <h3>Applications</h3>
             <span class="section-badge">{{ applications|length }}</span>
         </div>
 

@@ -23,7 +23,7 @@
             <input type="text" class="form-control" name="academic_year" value="{{ student.academic_year }}"><br><br>
         
             <label class="form-label">CGPA</label><br>
-            <input type="text" class="form-control" name="cgpa" value="{{ student.cgpa }}"><br><br>
+            <input type="text" class="form-control" name="cgpa" value="{{ student.cgpa or '' }}"><br><br>
         
             <label class="form-label">Skills</label><br>
             <input type="text" class="form-control" name="skills" value="{{ student.skills }}"><br><br>
